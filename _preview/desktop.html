@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #20252b; color: #cfe; font-family: system-ui, sans-serif; }
+  .wrap { width: 566px; margin: 0 auto; padding: 2px 0; }
+  .lbl { font-size: 11px; padding: 2px 6px; color: #9fd; }
+  .frame { width: 566px; overflow: hidden; position: relative; background: #000; }
+  iframe { border: 0; transform-origin: 0 0; display: block; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="lbl" id="lbl"></div>
+    <div class="frame" id="frame"><iframe id="f1" src="/index.html"></iframe></div>
+  </div>
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var w = parseInt(q.get("w") || "1440", 10);
+      var h = parseInt(q.get("h") || "815", 10);
+      var sy = parseInt(q.get("sy") || "0", 10);
+      var src = q.get("src") || "/index.html";
+      var frame = document.getElementById("frame");
+      var f = document.getElementById("f1");
+      var scale = 566 / w;
+      f.style.width = w + "px";
+      f.style.height = h + "px";
+      f.style.transform = "scale(" + scale + ")";
+      frame.style.height = Math.round(h * scale) + "px";
+      document.getElementById("lbl").textContent = w + " x " + h + " — scroll " + sy + " — " + src;
+      f.src = src + "?v=" + Date.now();
+      f.addEventListener("load", function () {
+        try {
+          var iw = f.contentWindow;
+          if (sy) { iw.scrollTo({ top: sy, behavior: "instant" }); }
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>
